@@ -328,6 +328,13 @@ p {
   color: var(--primary);
   padding: 0.6rem 1.5rem;
   font-size: 0.9rem;
+  display: none; /* Hide on mobile/tablet */
+}
+
+@media (min-width: 1024px) {
+  .btn-donate-nav {
+    display: inline-flex; /* Show on desktop */
+  }
 }
 
 .btn-donate-nav:hover {
@@ -1903,4 +1910,20 @@ p {
 
 .bank-info-alert p a:hover {
   color: var(--accent-hover);
+}
+
+/* --- Responsiveness & Layout Improvements --- */
+@media (max-width: 991px) {
+  .bank-transfer-main,
+  .volunteer-form-box,
+  .contact-form-box {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 1.25rem;
+  }
 }

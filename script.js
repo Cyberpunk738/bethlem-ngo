@@ -576,3 +576,44 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+
+// Toggle Account Number Visibility for Bank Transfer Details
+window.toggleAcctNum = () => {
+  const acctSpan = document.getElementById('acct-num');
+  const toggleBtn = document.getElementById('toggle-acct-btn');
+  const fullNum = '1100042447496';
+  const maskedNum = '•••••••••7496';
+  
+  if (acctSpan.dataset.visible === 'true') {
+    acctSpan.textContent = maskedNum;
+    acctSpan.dataset.visible = 'false';
+    toggleBtn.innerHTML = '<i class="fa-solid fa-eye"></i> Show';
+  } else {
+    acctSpan.textContent = fullNum;
+    acctSpan.dataset.visible = 'true';
+    toggleBtn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Hide';
+  }
+};
+
+// Copy Text to Clipboard with visual success feedback
+window.copyText = (text, iconId) => {
+  navigator.clipboard.writeText(text).then(() => {
+    const icon = document.getElementById(iconId);
+    if (icon) {
+      icon.className = 'fa-solid fa-check';
+      icon.style.color = 'var(--success)';
+      setTimeout(() => {
+        icon.className = 'fa-regular fa-copy';
+        icon.style.color = '';
+      }, 2000);
+    }
+  }).catch(err => {
+    console.error('Failed to copy: ', err);
+  });
+};
+
+// Copy full Account Number even when masked
+window.copyAcctNum = (iconId) => {
+  const fullNum = '1100042447496';
+  window.copyText(fullNum, iconId);
+};

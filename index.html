@@ -7,7 +7,7 @@
   <title>Bethlehem Way Family Services | Christ-Centered Counseling & Care</title>
   
   <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=1.6">
+  <link rel="stylesheet" href="style.css?v=1.8">
   
   <!-- FontAwesome for Premium Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -114,10 +114,6 @@
           <h2 class="section-title">Grounded in Faith, Dedicated to Healing</h2>
           <p class="about-story">
             Bethlehem Way Family Services was established to meet the growing need for holistic, faith‑centered support for individuals and families seeking healing and transformation. Founded by Jomo Z.M. Thomas II, LMFT, SAP, our organization emerged from the success of Bethlehem Family Services. We exist to explicitly integrate biblical principles, spiritual formation, and evidence‑based therapeutic practices.
-          </p>
-          <p class="about-story" style="font-size: 0.95rem; color: var(--text-light); margin-top: -1rem; margin-bottom: 2rem;">
-            As a registered Florida 501(c)(3) nonprofit corporation, we are committed to professional, evidence-based care while keeping our services accessible to all individuals. <br>
-            <strong>EIN: 92-3642579 | SAM UEI: LD6BM3WW1K36</strong>
           </p>
           
           <!-- Mission, Vision, Purpose Grid -->
@@ -327,39 +323,64 @@
           </ul>
         </div>
 
-        <!-- Box Form Column -->
+        <!-- Direct Bank Transfer Column -->
         <div class="donation-box-wrapper reveal-right">
-          <div class="donation-box">
-            <h3>Support Our Healing Mission</h3>
+          <div class="bank-transfer-main">
+            <h3><i class="fa-solid fa-building-columns"></i> Direct Bank Transfer</h3>
+            <p class="bank-transfer-desc">
+              To support our mission directly, you can make a secure deposit or transfer directly to our organization's business account using the details below:
+            </p>
             
-            <!-- Tier Buttons -->
-            <div class="donate-tiers">
-              <button type="button" class="tier-btn active" data-amount="50">$50</button>
-              <button type="button" class="tier-btn" data-amount="100">$100</button>
-              <button type="button" class="tier-btn" data-amount="250">$250</button>
+            <ul class="bank-details-list-main">
+              <li>
+                <span>Bank Name</span>
+                <strong>Truist Bank</strong>
+              </li>
+              <li>
+                <span>Account Name</span>
+                <strong>Jomo Thomas</strong>
+              </li>
+              <li>
+                <span>Applicant Role</span>
+                <strong>Primary Applicant</strong>
+              </li>
+              <li>
+                <span>Account Category</span>
+                <strong>Business Deposits</strong>
+              </li>
+              <li>
+                <span>Account Type</span>
+                <strong>Truist Simple Business Checking</strong>
+              </li>
+              <li>
+                <span>Routing Number</span>
+                <div class="bank-details-value-wrapper">
+                  <strong class="acct-value" id="routing-num">263191387</strong>
+                  <button type="button" class="copy-btn" onclick="copyText('263191387', 'routing-copy-icon')" title="Copy Routing Number">
+                    <i id="routing-copy-icon" class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+              </li>
+              <li>
+                <span>Account Number</span>
+                <div class="bank-details-value-wrapper">
+                  <strong class="acct-value" id="acct-num" data-visible="false">•••••••••7496</strong>
+                  <button type="button" id="toggle-acct-btn" onclick="toggleAcctNum()" title="Show/Hide Account Number">
+                    <i class="fa-solid fa-eye"></i> Show
+                  </button>
+                  <button type="button" class="copy-btn" onclick="copyAcctNum('acct-copy-icon')" title="Copy Account Number">
+                    <i id="acct-copy-icon" class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+              </li>
+            </ul>
+            
+            <div class="bank-info-alert">
+              <i class="fa-solid fa-circle-info"></i>
+              <p>
+                For wire confirmation or tax-exempt 501(c)(3) donation receipts, please contact our administration at <a href="mailto:admin@bethlehemway.org">admin@bethlehemway.org</a>.
+              </p>
             </div>
-
-            <!-- Custom Amount Input -->
-            <form id="donation-form" action="https://formsubmit.co/admin@bethlehemway.org" method="POST" novalidate>
-              <div class="custom-donation-input">
-                <span>$</span>
-                <input type="number" id="donate-amount-input" name="amount" value="50" min="1" placeholder="Enter other amount" aria-label="Donation amount in US dollars">
-              </div>
-
-              <!-- Extra Info Fields for Payment -->
-              <div class="form-group">
-                <label for="donate-name" class="form-label">Full Name</label>
-                <input type="text" id="donate-name" name="name" class="form-input" placeholder="John Doe" required>
-                <span class="form-error-msg">Please enter your name.</span>
-              </div>
-              <div class="form-group">
-                <label for="donate-email" class="form-label">Email Address</label>
-                <input type="email" id="donate-email" name="email" class="form-input" placeholder="john@example.com" required>
-                <span class="form-error-msg">Please enter a valid email.</span>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-submit-donation">Donate Securely</button>
-            </form>
           </div>
         </div>
       </div>
